@@ -48,6 +48,10 @@ modules:
         - libatomic                # FMOD Studio links against libatomic.so.1; not bundled in its AppImage
         - fuse-libs                # libfuse2, so AppImages can run directly without --appimage-extract-and-run
         - tailscale                # Tailnet access (e.g. remote Rex servers); run `sudo tailscale up` once to sign in
+        - bitwarden-cli            # `bw` for the Noctalia Bitwarden plugin (Terra); log in once with `/bw` or `bw login`
+        - wtype                    # Wayland text input for the Bitwarden plugin's Autotype button
+        - mpd                      # Music Player Daemon; runs per user via mpd.socket, config in files/overrides/etc/mpd.conf
+        - rmpc                     # TUI MPD client (Terra)
 
   # Not wanted: Noctalia and foot replace these. Kept as a separate module so the
   # install step above can't pull them back in as weak deps (absent ones are a no-op).
@@ -62,6 +66,13 @@ modules:
         - swaybg                   # Wallpaper (Noctalia)
         - swaylock                 # Lock screen (Noctalia)
         - swayidle                 # Idle/suspend (Noctalia)
+
+  # Replace package-owned config files. Must run after the dnf modules: rpm
+  # replaces an existing file at a plain %config path (e.g. /etc/mpd.conf) on install.
+  - type: files
+    files:
+      - source: overrides
+        destination: /
 
   # SELinux labels for /nix, otherwise nix-daemon.socket is denied
   - type: script
@@ -79,6 +90,7 @@ modules:
     user:
       enabled:
         - hylu-setup.service       # First-login hylu-nix/home-manager setup
+        - mpd.socket               # Starts the user's MPD on first client connection (localhost only, see mpd.socket.d)
 
   # Flatpak configuration
   - type: default-flatpaks
