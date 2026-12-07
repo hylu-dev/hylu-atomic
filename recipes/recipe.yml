@@ -52,6 +52,7 @@ modules:
         - wtype                    # Wayland text input for the Bitwarden plugin's Autotype button
         - mpd                      # Music Player Daemon; runs per user via mpd.socket, config in files/overrides/etc/mpd.conf
         - rmpc                     # TUI MPD client (Terra)
+        - syncthing                # File sync between machines (e.g. ~/Bitwig Studio); web UI at http://127.0.0.1:8384
 
   # Not wanted: Noctalia and foot replace these. Kept as a separate module so the
   # install step above can't pull them back in as weak deps (absent ones are a no-op).
@@ -91,6 +92,7 @@ modules:
       enabled:
         - hylu-setup.service       # First-login hylu-nix/home-manager setup
         - mpd.socket               # Starts the user's MPD on first client connection (localhost only, see mpd.socket.d)
+        - syncthing.service        # Per-user Syncthing daemon, starts at login
 
   # Flatpak configuration
   - type: default-flatpaks
