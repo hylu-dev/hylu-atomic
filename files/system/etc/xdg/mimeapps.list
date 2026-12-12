@@ -1,0 +1,3 @@
+# System default applications. Per-user choices in ~/.config/mimeapps.list win.
+[Default Applications]
+inode/directory=dev.noctalia.luciole.desktop
