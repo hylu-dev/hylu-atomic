@@ -47,7 +47,7 @@ focused = "#DDA0DDFF"   # plum
 enabled = true
 
 [appearance.blur]
-radius = 3
+radius = 5
 
 # ==============================================================================
 [input.keyboard]
