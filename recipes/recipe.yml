@@ -105,6 +105,7 @@ modules:
         scope: system
         install:
           - com.google.Chrome
+          - io.github.celluloid_player.Celluloid   # Default audio player (see /etc/xdg/mimeapps.list)
       - scope: user
 
   # Cosign policy and image signature verification
