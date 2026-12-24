@@ -21,3 +21,16 @@ audio/x-wavpack=io.github.celluloid_player.Celluloid.desktop
 audio/x-ms-wma=io.github.celluloid_player.Celluloid.desktop
 audio/webm=io.github.celluloid_player.Celluloid.desktop
 audio/x-matroska=io.github.celluloid_player.Celluloid.desktop
+
+# Images: imv-dir opens the clicked file and steps through the rest of its folder
+image/png=imv-dir.desktop
+image/jpeg=imv-dir.desktop
+image/gif=imv-dir.desktop
+image/webp=imv-dir.desktop
+image/avif=imv-dir.desktop
+image/heif=imv-dir.desktop
+image/jxl=imv-dir.desktop
+image/svg+xml=imv-dir.desktop
+image/bmp=imv-dir.desktop
+image/tiff=imv-dir.desktop
+image/qoi=imv-dir.desktop

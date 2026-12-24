@@ -55,6 +55,7 @@ modules:
         - bitwarden-cli            # `bw` for the Noctalia Bitwarden plugin (Terra); log in once with `/bw` or `bw login`
         - wtype                    # Wayland text input for the Bitwarden plugin's Autotype button
         - mpd                      # Music Player Daemon; runs per user via mpd.socket, config in files/overrides/etc/mpd.conf
+        - imv                      # Image viewer; default for images via /etc/xdg/mimeapps.list (imv-dir)
         - rmpc                     # TUI MPD client (Terra)
         - syncthing                # File sync between machines (e.g. ~/Bitwig Studio); web UI at http://127.0.0.1:8384
 
